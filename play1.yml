@@ -1,0 +1,17 @@
+---
+- name: My First Playbook
+  hosts: localhost
+  become: true
+  gather_facts: false
+  become_user: root
+  tasks:
+    - name: Create become_user
+      ansible.builtin.user:
+        name: fusionnex-user
+        password: $6$mysalt$6b/k.A6QGquUj9wrP1911k4ZfdjifrbZIefzz7bX1HKqpMunLQPrFxIij8umqa8gaOG8n.wavJ38xKDOoS3md0
+        comment: "This is service account for sap Admin"
+        state: present
+        #state: absent
+...
+#end of the play
+#another line
