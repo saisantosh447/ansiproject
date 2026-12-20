@@ -1,0 +1,11 @@
+---
+- name: when demo1
+  hosts: all
+  become: true
+
+  tasks:
+  - name: Check Min Memory
+    ansible.builtin.debug:
+     msg: "Server is atleast of 3GB RAM"
+    when: ansible_facts['memtotal_mb'] >= 3072
+...

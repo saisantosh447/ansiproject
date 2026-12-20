@@ -1,0 +1,11 @@
+---
+- name: Demonstrate debug module
+  hosts: localhost
+  become: true
+  remote_user: ansible
+  become_user: root
+  tasks:
+    - name: printing the message on the screen using debug module
+      ansible.builtin.debug:
+        msg: "Iam in debug module"
+...

@@ -1,0 +1,17 @@
+---
+- name: Demonstrate conditional Expression
+  hosts: localhost
+  gather_facts: false
+
+  vars:
+   environ: production
+
+  tasks:
+  - name: Take to set log level based on the production
+    ansible.builtin.set_fact:
+     log_level: "{{ 'WRAN' if environ == 'production' else 'DEBUG'}}"
+
+  - name: print rhe log_level
+    ansible.builtin.debug:
+      var: log_level
+...

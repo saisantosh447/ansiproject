@@ -1,0 +1,14 @@
+
+---
+- name: demonstrate group vars
+  hosts: [ yuvaraj,yogesh ]
+  become: true
+  gather_facts: false
+  tasks:
+    - name: print variabales
+      debug:
+        msg:
+          - "Username of uname {{uname}}"
+...
+
+

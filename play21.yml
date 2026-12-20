@@ -1,0 +1,18 @@
+---
+- name: saving the output of a command to a variable and printing it
+  hosts: localhost
+  gather_facts: false
+  become: true
+
+  tasks:
+    - name: Task1
+      file:
+        path: /home/ansible/test.txt
+        state: touch
+      register: myvar
+
+    - name: Task2
+      ansible.builtin.debug:
+        msg:
+          - "{{ myvar }}"
+...

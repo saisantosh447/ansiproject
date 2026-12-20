@@ -1,0 +1,16 @@
+---
+- name: check hosts part of groups
+  hosts: all
+  become: true
+  gather_facts: false
+
+  tasks:
+    - name: Display SAP message
+      ansible.builtin.debug:
+        msg: "I am from SAP"
+      when: >
+       "'web' in group_names
+        or 'prod' in group_names"
+
+...
+#group_name is an Ansible magic variable containing the inventory groups to which the current host belongs.

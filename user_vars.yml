@@ -1,0 +1,19 @@
+---
+- name: Create user with prompted username and password from file
+  hosts: localhost
+  become: true
+  gather_facts: false
+  vars_files:
+    - vars/password.yml
+  vars_prompt:
+    - name: username
+      prompt: Enter the username
+      private: false
+
+  tasks:
+    - name: Create user
+      ansible.builtin.user:
+        name: "{{ username }}"
+        password: "{{ passwd | password_hash('sha512') }}"
+        state: present
+...

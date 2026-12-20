@@ -1,0 +1,15 @@
+---
+- name: Demonstrate debug module
+  hosts: localhost
+  become: true
+  remote_user: ansible
+  become_user: root
+  vars:
+    class: "Ansible"
+  tasks:
+    - name: printing the message on the screen using debug module
+      ansible.builtin.debug:
+        msg: "Iam attending {{ class }} class" #this will work
+        #msg: Iam attending {{ class }} #this will not work as variable is at the end of the line and which doesnt have double quotes. So, it will be treated as a string and not as a variable.
+        #msg: {{ class }} is my favourite #this also not work as variable is at the start of the line and which doesnt have double quotes. So, it will be treated as a string and not as a variable.
+...

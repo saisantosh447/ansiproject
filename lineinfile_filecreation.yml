@@ -1,0 +1,15 @@
+#create a file with content using lineinfile module. This is a better approach than using copy module as it will not overwrite the file if it already exists. It will only add the line if it does not exist.
+---
+- name: play to copy a file into the remote server with some content using lineinfile module
+  hosts: localhost
+  gather_facts: false
+  become: true
+  remote_user: ansible
+  become_user: root
+  tasks:
+    - name: Create a file with content using lineinfile module
+      ansible.builtin.lineinfile:
+        path: /home/ansible/sample.txt
+        line: "This is a sample file created using lineinfile module"
+        create: true
+...

@@ -1,0 +1,13 @@
+---
+- name: Demonstrate lineinfile module
+  hosts: localhost
+  become: true
+  remote_user: ansible
+  become_user: root
+  tasks:
+    - name: Disable SELINUX
+      ansible.builtin.lineinfile:
+        path: /etc/selinux/config
+        regexp: "^SELINUX="
+        line: "SELINUX=disabled"
+      #the above will search for the line starting with SELINUX= and replace it with SELINUX=disabled. If the line is not found, it will add the line at the end of the file.

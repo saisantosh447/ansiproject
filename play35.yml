@@ -1,0 +1,11 @@
+---
+- name: when demo2
+  hosts: all
+  become: true
+
+  tasks:
+  - name: Check CPU Count
+    ansible.builtin.debug:
+     msg: "Server has atleast 1 CPU"
+    when: ansible_facts['processor_vcpus'] >= 1
+...
