@@ -17,5 +17,7 @@
         group: sapDev
         comment: carl for sapDev Project
         state: present
-        password: $6$uehrcuihv$tBIUKIMzuq6RlyoLHwVLYR78QVN.3XTgRLsxvLNvsasTdZvi/LZrDs3WUEDGl0qlfIYjhufKOEuMrliMnZTtK.
+        password: {{test@123|password_hash('sha512')}}
+#        password: $6$uehrcuihv$tBIUKIMzuq6RlyoLHwVLYR78QVN.3XTgRLsxvLNvsasTdZvi/LZrDs3WUEDGl0qlfIYjhufKOEuMrliMnZTtK.
 ...
+
