@@ -1,0 +1,15 @@
+---
+- name: Demonstrate git module
+  hosts: localhost
+  become: true
+  
+  tasks:
+  - name: Install git
+    ansible.builtin.package:
+     name: git
+     state: present
+  - name: clone repository
+    ansible.builtin.git:
+     repo: https://github.com/saisantosh447/ansiproject.git
+     dest: /opt/ansible-example
+     version: main
