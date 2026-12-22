@@ -1,0 +1,14 @@
+---
+- name: Play to copy file from one location to another in the destination server
+  hosts: 192.168.1.32
+  become: true
+  vars:
+   fname: /etc/hosts
+   dest_dir_name: /home/ansible
+  tasks:
+   - name: task to download(fetch) {{fname}} from remote server {{ansible_facts['hostname']}} local {{dest_dir_name}}
+     ansible.builtin.fetch:
+      src: "{{fname}}"
+      dest: "{{dest_dir_name}}/"
+      flat: true
+...

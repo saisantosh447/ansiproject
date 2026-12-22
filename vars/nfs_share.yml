@@ -1,0 +1,5 @@
+---
+nfs_server: 192.168.1.31
+nfs_client: 192.168.1.33
+export_directory: /export
+mount_point: /climnt

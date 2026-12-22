@@ -1,0 +1,28 @@
+---
+- name: Read variables from the keyboard
+  hosts: localhost
+  gather_facts: false
+  become: true
+  remote_user: ansible
+  vars_prompt:
+    - name: uname
+      prompt: "Enter your username"
+      private: false
+
+    - name: upass
+      prompt: "Enter your password"
+      private: true
+    
+    - name: shell
+      prompt: "Enter your shell"
+      default: /bin/bash
+      private: false
+  tasks:
+    - name: Create  user
+      user:
+        name: "{{uname}}"
+        comment: "User created by Ansible"
+        shell: "{{shell}}"
+        password: "{{ upass | password_hash('sha512')}}"
+...
+

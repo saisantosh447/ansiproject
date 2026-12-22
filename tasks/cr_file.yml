@@ -1,0 +1,8 @@
+- name: create a file with search result
+  lineinfile:
+   path: /home/ansible/playbooks/find_out.txt
+   line: "{{item.path}}"
+   create: true
+  loop: "{{out.files}}"
+  loop_control: 
+   label: path

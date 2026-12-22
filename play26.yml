@@ -1,0 +1,16 @@
+---
+- name: Demonstrate Register Variable
+  hosts: localhost
+  become: true
+  gather_facts: false
+  tasks:
+  - name: Task1
+    command:
+      cmd: /usr/bin/uptime
+    register: myuptime
+  - name: Task2
+    debug:
+      msg:
+       - "{{myuptime['stdout_lines']}}"
+...
+

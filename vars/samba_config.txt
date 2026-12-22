@@ -1,0 +1,6 @@
+[smbshare]
+              path= /smbshare
+              browseable= yes
+              writeable= yes
+              valid users = dbadm
+              

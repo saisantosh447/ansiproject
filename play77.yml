@@ -1,0 +1,17 @@
+---
+- name: disable direct root logins using ssh
+  hosts: all
+  become: true
+  remote_user: ansible
+  tasks:
+  - name: task to modify(replace) permit root login in /etc/ssh/sshd_config file
+    ansible.builtin.replace:
+      path: /etc/ssh/sshd_config
+      regexp: '^PermitRootLogin yes'
+      replace: 'PermitRootLogin no'
+      backup: yes
+  - name: Restart sshd demon after changing conf file
+    ansible.builtin.systemd_service:
+     name: sshd
+     state: restarted
+...

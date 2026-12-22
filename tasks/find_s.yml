@@ -1,0 +1,8 @@
+- name: search for files
+  find:
+   paths: "{{search_dir}}"
+   patterns: "{{f_pattern}}"
+   file_type: "{{f_type}}"
+   recurse: "{{recursion}}"
+  register: out
+  

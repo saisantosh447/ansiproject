@@ -1,0 +1,20 @@
+---
+- name: run commands to get information about system
+  hosts: localhost
+  gather_facts: false
+  become: true
+  tasks:
+    - name: Gather system information
+      ansible.builtin.command:
+       cmd: "{{ item }}"
+      loop:
+        - uptime
+        - uname
+        - date
+      register: output
+    - name: print the output
+      ansible.builtin.debug:
+        msg:
+         - "{{output}}"
+...
+  

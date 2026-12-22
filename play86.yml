@@ -1,0 +1,17 @@
+---
+- name: demonstrate when condition
+  hosts: [ keerthi, 192.168.1.47, 192.168.1.48 ]
+  become: true
+  remote_user: ansible
+  tasks:
+  - name: tasks to install package
+    ansible.builtin.dnf:
+     name: httpd
+     state: installed
+    when: ansible_facts['os_family'] == "Redhat" or ansible_facts['os_family'] == "CentOS"
+  - name: task to install package
+    ansible.builtin.apt:
+     name: apache2
+     state: latest
+    when: ansible_facts['os_family'] == "Debian" or ansible_facts['os_family'] == "Ubuntu"
+...

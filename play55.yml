@@ -1,0 +1,14 @@
+---
+- name: demonstrate changed_when
+  hosts: localhost
+  gather_facts: false
+  
+  tasks:
+  - name: Check kernel version
+    ansible.builtin.command: uname -r
+    register: out
+    #changed_when: false
+  - name: print variable
+    ansible.builtin.debug:
+     var: out
+...

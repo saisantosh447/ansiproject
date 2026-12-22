@@ -1,0 +1,25 @@
+---
+- name: Play to create multiple users with loop conrol
+  hosts: localhost
+  become: true
+  remote_user: ansible
+  vars_files:
+    vars/users.yml
+  tasks:
+  - name: create user with loop structure
+    ansible.builtin.command:
+     cmd: userdel -r "{{item.name}}"
+    loop: "{{trainees}}"
+    when: item.status == 'active'
+  - name: delete a user with loop structure
+    ansible.builtin.user:
+     name: "{{item.name}}"
+     comment: "{{item.gecos}}"
+     shell: "{{item.shell|default('/bin/bash')}}"
+     password: "{{passs | password_hash('sha512')}}"
+     state: present
+    loop: "{{trainees}}"
+    when: item.status == 'inactive'    
+...
+
+#End of loop

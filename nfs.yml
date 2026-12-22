@@ -1,0 +1,85 @@
+---
+- name: NFS
+  hosts: 192.168.1.31
+  become: true
+  vars_files:
+    - nfs_share.yml
+  vars:
+    pkg: nfs-utils
+    service1: nfs
+    service2: mountd
+    service3: rpc-bind
+
+  tasks:
+    - name: install nfs on server side.
+      dnf:
+        name: "{{pkg}}"
+        state: latest
+
+    - name: Create a export directory
+      file:
+        path: "{{export_directory}}"
+        state: directory
+        mode: "0777"
+
+    - name: giving entry in /etc/exports for export directory
+      lineinfile:
+        path: /etc/exports
+        line: "{{export_directory}} {{nfs_client}}(rw,sync,root_squash)"
+        create: true
+
+    - name: Start and enable NFS service
+      ansible.builtin.systemd_service:
+        name: nfs-server
+        state: started
+        enabled: true
+
+    - name: exporting the directory
+      command: exportfs -rav
+
+    - name: adding service in the firewalld
+      ansible.posix.firewalld:
+        service: "{{service1}}"
+        permanent: true
+        state: enabled
+        immediate: true
+    - name: adding service in the firewalld
+      ansible.posix.firewalld:
+        service: "{{service2}}"
+        permanent: true
+        state: enabled
+        immediate: true
+    - name: adding service in the firewalld
+      ansible.posix.firewalld:
+        service: "{{service3}}"
+        permanent: true
+        state: enabled
+        immediate: true
+
+- name: install nfs on client side
+  hosts: 192.168.1.33
+  become: true
+  vars_files:
+    - nfs_share.yml
+  vars:
+    pkg: nfs-utils
+
+  tasks:
+    - name: install package on client side
+      dnf:
+        name: "{{pkg}}"
+        state: latest
+
+    - name: Create mount directory
+      file:
+        path: "{{mount_point}}"
+        state: directory
+        mode: "0755"
+
+    - name: Mount NFS shared directory
+      mount:
+        src: "{{nfs_server}}:{{export_directory}}"
+        path: "{{ mount_point }}"
+        fstype: nfs
+        opts: defaults,_netdev
+        state: mounted

@@ -1,0 +1,11 @@
+---
+- name: demonstrate group vars
+  hosts: [web, db]
+  become: true
+  gather_facts: false
+  tasks:
+    - name: print variabales
+      debug:
+        msg:
+          - "Username is {{uname}}"
+...

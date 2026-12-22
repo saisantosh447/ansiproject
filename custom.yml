@@ -1,0 +1,14 @@
+---
+- name: Demonstrate custom facts
+  hosts: localhost
+  gather_facts: true
+
+  tasks:
+  - name: Display custom facts
+    ansible.builtin.debug:
+     msg: 
+       - "name: {{ansible_local.application.application.name}}"
+       -  "version: {{ansible_local.application.application.version}}"
+       -  "environ: {{ansible_local.application.application.environ}}"
+       -  "type: {{ansible_local.application.database.type}}"
+       -  "port: {{ansible_local.application.database.port}}"

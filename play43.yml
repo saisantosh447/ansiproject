@@ -1,0 +1,10 @@
+---
+- name: Display server hostname
+  hosts: all
+  gather_facts: false
+
+  tasks:
+  - name: Display inventory hostname
+    ansible.builtin.debug:
+      msg:
+        - "server is : {{ inventory_hostname }}"

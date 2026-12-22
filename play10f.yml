@@ -1,0 +1,10 @@
+---
+- name: Demonstarte varaibles in ansible playbook
+  hosts: localhost
+  vars_files:
+    - vars/info.yml
+  tasks:
+    - name: print variables
+      ansible.builtin.debug:
+        msg: "Variables are city: {{city}}, state: {{state}}, country: {{country}}"
+...

@@ -1,0 +1,30 @@
+---
+- name: Demonstrate loop over dictionaries using dic2items
+  hosts: localhost
+  become: true
+  gather_facts: false
+  
+  vars:
+   users:
+    user01: 2001
+    user02: 2002
+    user03: 2003
+    user04: 2004
+  tasks:
+  - name: Create users
+    ansible.builtin.user:
+     name: "{{item.key}}"
+     uid:  "{{item.value}}"
+     state: present
+    loop: "{{users|dict2items}}"
+...
+
+#how dict2item work - it converts
+#users:
+# user01: 2001
+# user02: 2002
+#converts into a list equivalent to:
+# - key: user01
+#   value: 2001
+# - key: user02
+#   value: 2002

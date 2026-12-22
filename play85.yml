@@ -1,0 +1,12 @@
+---
+- name: play to demonstrate synchronize
+  hosts: keerthi
+  become: true
+  tasks:
+  - name: test if rsync is installed in the control node
+    ansible.builtin.command: which rsync
+    register: out 
+    delegate_to: localhost
+    changed_when: false
+    failed_when: false
+    

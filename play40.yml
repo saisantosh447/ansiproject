@@ -1,0 +1,16 @@
+---
+- name: Demonstrate Membership operator in Ansible
+  hosts: all
+  become: true
+  gather_facts: true
+
+  tasks:
+  - name: check if the host is having supported OS.
+    ansible.builtin.debug:
+     msg: "Supported Linux Distribution"
+    when: >
+     ansible_facts['distribution']  not in [ 'CentOS', 'Ubuntu']
+...
+#Membership operators check whether a value exists within a Collection.
+#in
+#not in
