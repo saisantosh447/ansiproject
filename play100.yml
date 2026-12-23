@@ -1,0 +1,33 @@
+---
+- name: demonstrate ansible tasks/install_package.yml
+  hosts: localhost
+  become: true
+  tasks:
+  - name: Task1
+    ansible.builtin.debug:
+     msg: "Task1 - Red Planet"
+    tags: mars
+  - name: Task2
+    ansible.builtin.debug:
+     msg: "Task2 - Venus Planet"
+    tags: mist
+  - name: Task3
+    ansible.builtin.debug:
+     msg: "Task3 - Jupiter Planet"
+    tags:
+     - mosaic
+  - name: Task4
+    ansible.builtin.debug:
+     msg: "Task4 - Jupiter Planet"
+    tags:
+     - blue 
+     - green
+  - name: Task5
+    ansible.builtin.debug:
+     msg: "Task5 - i am in always"
+    tags: always
+  - name: Task6 
+    ansible.builtin.debug:
+     msg: "Task6 - i dont run"
+    tags: never
+#Always tags causes the task to always be executed, even if you did not specify it --tags option
