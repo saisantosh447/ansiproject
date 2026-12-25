@@ -1,4 +1,4 @@
 #SPDX-License-Identifier: MIT-0
 ---
 # vars file for roles/service_management
-name: httpd
+service_name: httpd
