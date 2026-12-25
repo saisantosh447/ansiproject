@@ -1,0 +1,8 @@
+#SPDX-License-Identifier: MIT-0
+---
+# vars file for roles/user_management
+users:
+-  name: srikanth
+   groups: sapteam
+   shell: /bin/bash
+   passwd: $6$uehrcuihv$L/zwqd3Xq38IYTZICQV6POngQH9rkACLmmb7rvQbsz1MxRchaXqdPnXxbD/Wxo2ES.1mA/dquXtrdZn4AnXwQ.

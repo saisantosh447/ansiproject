@@ -1,0 +1,8 @@
+---
+- name: service management
+  hosts: localhost
+  become: true
+  
+
+  roles:
+   - lvm_management 

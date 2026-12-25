@@ -1,0 +1,44 @@
+#SPDX-License-Identifier: MIT-0
+---
+# tasks file for roles/lvm_management
+
+    - name: Create a physical volumes on {{item.device}} 
+      community.general.lvm_pv:
+        device: "{{item.device}}"
+        force: yes
+        state: present
+      loop: "{{variable}}"
+    - name: Create a volume group #create volume group anivsg using the physical volumes "{{item.device}}"
+      community.general.lvg:
+        vg: "{{item.vg}}"
+        pvs:
+          - "{{item.device}}"
+        pesize: 32 #this tells the PE size is 32MB
+      loop: "{{variable}}"
+    - name: Create a logical volume #create a logical volume ansilv of size 512MB in the volume group ansivg
+      community.general.lvol:
+        vg: "{{item.vg}}"
+        lv: "{{item.lv}}"
+        size: 512 #this is in MB
+        state: present
+      loop: "{{variable}}"
+    - name: Create a filesystem #create filesystem of type xfs on the logical volume /dev/ansivg/ansilv
+      community.general.filesystem:
+        fstype: "{{item.fstype}}"
+        dev: /dev/"{{item.vg}}"/"{{item.lv}}"
+      loop: "{{variable}}"
+    - name: Create a mount if it does not exists. Do this before attempts to mount.
+      ansible.builtin.file:
+        path: "{{item.mountpath}}"
+        state: directory
+        mode: "0755"
+      loop: "{{variable}}"
+    - name: Mount the filesystem
+      ansible.posix.mount:
+        path: "{{item.mountpath}}"
+        src: /dev/"{{item.vg}}"/"{{item.lv}}"
+        fstype: "{{item.fstype}}"
+        opts: defaults
+        state: mounted
+      loop: "{{variable}}"
+

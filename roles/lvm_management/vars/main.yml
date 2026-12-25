@@ -1,0 +1,10 @@
+#SPDX-License-Identifier: MIT-0
+---
+# vars file for roles/lvm_management
+variable:
+ - device: /dev/sdc
+   vg: datavg
+   lv: datalv
+   fstype: xfs
+   mountpath: /fs01
+   

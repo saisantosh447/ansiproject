@@ -1,0 +1,21 @@
+#SPDX-License-Identifier: MIT-0
+---
+# tasks file for roles/user_management
+- name: creating group
+  ansible.builtin.group:
+   name: "{{item.groups}}"
+   state: present
+  loop: "{{users}}"
+
+- name: create user
+  ansible.builtin.user:
+   name: "{{item.name}}"
+   state: present
+   groups: "{{item.groups}}"
+   append: yes
+   shell: "{{item.shell}}"
+   password: "{{item.passwd | password_hash('sha512')}}"
+   update_password: on_create
+  loop: "{{users}}"
+   
+   
