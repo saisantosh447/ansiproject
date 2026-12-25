@@ -2,21 +2,21 @@
 ---
 # tasks file for roles/lvm_management
 
-    - name: Create a volume group #create volume group anivsg using the physical volumes "{{item.device}}"
+    - name: Create a volume group
       community.general.lvg:
         vg: "{{item.vg}}"
         pvs:
           - "{{item.device}}"
         pesize: 32 #this tells the PE size is 32MB
       loop: "{{variable}}"
-    - name: Create a logical volume #create a logical volume ansilv of size 512MB in the volume group ansivg
+    - name: Create a logical volume 
       community.general.lvol:
         vg: "{{item.vg}}"
         lv: "{{item.lv}}"
         size: 512 #this is in MB
         state: present
       loop: "{{variable}}"
-    - name: Create a filesystem #create filesystem of type xfs on the logical volume /dev/ansivg/ansilv
+    - name: Create a filesystem 
       community.general.filesystem:
         fstype: "{{item.fstype}}"
         dev: "/dev/{{item.vg}}/{{item.lv}}"
