@@ -1,6 +1,6 @@
 ---
 - name: service management
-  hosts: localhost
+  hosts: all
   become: true
   
 
