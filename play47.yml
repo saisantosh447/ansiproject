@@ -1,0 +1,20 @@
+---
+- name: check status of sshd
+  hosts: nfs
+  gather_facts: false
+
+  tasks:
+  - name: check if the sshd is active
+    ansible.builtin.command:
+     cmd: systemctl is-active sshd1
+    register: out
+    ignore_errors: true
+  - name: print the registered variable
+    ansible.builtin.debug:
+     msg: "Success"
+    when: out is succeeded
+  - name: print the registered variable
+    ansible.builtin.debug:
+     msg: "Failed"
+    when: out is failed
+...

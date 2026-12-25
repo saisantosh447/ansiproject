@@ -1,0 +1,15 @@
+/home/ansible/playbooks/play10a.yml
+/home/ansible/playbooks/play10b.yml
+/home/ansible/playbooks/play10c.yml
+/home/ansible/playbooks/play10d.yml
+/home/ansible/playbooks/play10e.yml
+/home/ansible/playbooks/play10f.yml
+/home/ansible/playbooks/play11.yml
+/home/ansible/playbooks/play12.yml
+/home/ansible/playbooks/play13.yml
+/home/ansible/playbooks/play15.yml
+/home/ansible/playbooks/play16.yml
+/home/ansible/playbooks/play17.yml
+/home/ansible/playbooks/play18.yml
+/home/ansible/playbooks/play1.yml
+/home/ansible/ansiproject/play1.yml

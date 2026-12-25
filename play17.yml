@@ -1,0 +1,18 @@
+---
+- name: play to open port in firewall
+  hosts: all
+  become: true
+  remote_user: ansible
+  gather_facts: false
+  vars:
+    http_port: 8081
+  tasks:
+    - name: task to add {{http_port}}
+      ansible.posix.firewalld:
+        port: "{{http_port}}/tcp"
+        state: enabled
+        permanent: true
+        immediate: yes
+      vars:
+        http_port: 9090
+...

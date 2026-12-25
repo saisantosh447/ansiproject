@@ -1,0 +1,17 @@
+---
+- name: Check whether app_name is defined
+  hosts: web,nfs
+  gather_facts: false
+
+  tasks:
+    - name: app_name is defined
+      ansible.builtin.debug:
+        msg: "App name is defined"
+      when: app_name is defined
+
+    - name: app_name not defined
+      ansible.builtin.debug:
+        msg: "App name is not defined"
+      when: app_name is not defined
+
+...

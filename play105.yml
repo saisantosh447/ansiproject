@@ -1,0 +1,25 @@
+---
+- name: play1
+  hosts: localhost
+  become: yes
+  remote_user: ansible
+  tasks:
+  - name: task to install smb
+    ansible.builtin.dnf:
+     name: samba
+     state: latest
+#end of the play
+- name: play2
+  hosts: localhost
+  become: true
+  remote_user: ansible
+  tasks:
+  - name: task to start samba server
+    ansible.builtin.systemd_service:
+     name: "{{item}}"
+     state: started
+     enabled: yes
+    loop:
+     - smb
+     - nmb
+#end of play 2

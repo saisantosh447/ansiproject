@@ -1,0 +1,23 @@
+---
+- name: Play to create a group and then user
+  hosts: sapDev
+  become: true
+  gather_facts: false
+  become_user: root
+  tasks:
+    - name: Task1 - Create group
+      #create a group.
+      ansible.builtin.group:
+        name: sapDev
+        state: present
+    - name: Task2 - Create a user and add the above created group as primary group
+      #User Module to create a user
+      ansible.builtin.user:
+        name: Carl
+        group: sapDev
+        comment: carl for sapDev Project
+        state: present
+        password: {{test@123|password_hash('sha512')}}
+#        password: $6$uehrcuihv$tBIUKIMzuq6RlyoLHwVLYR78QVN.3XTgRLsxvLNvsasTdZvi/LZrDs3WUEDGl0qlfIYjhufKOEuMrliMnZTtK.
+...
+

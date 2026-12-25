@@ -1,0 +1,21 @@
+---
+- name: play to demonstrate synchronize
+  hosts: keerthi
+  become: true
+  tasks:
+  - name: install rsync if it is not there
+    ansible.builtin.dnf:
+     name: rsync
+     state: latest
+  - name: create a directory if it is not there.
+    ansible.builtin.file:
+     path: /sync/
+     state: directory
+     mode: "0755"
+  - name: demonstrate synchronize module
+    ansible.builtin.synchronize:
+     src: /home/ansible/playbooks/users_list.csv
+     dest: /sync/
+     mode: push
+...
+    

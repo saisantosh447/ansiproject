@@ -1,0 +1,18 @@
+---
+- name: loop with variables
+  hosts: localhost
+  become: true
+  gather_facts: false
+  vars:
+   users:
+    - saketh
+    - aiadm
+    - dbadm
+    - ansi
+    - ansi2
+    - ansi3
+  tasks: 
+  - name: print the users using loop
+    ansible.builtin.debug:
+      msg: "Creating user {{item}}"
+    loop: "{{users}}"

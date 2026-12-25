@@ -1,0 +1,9 @@
+---
+- name: Play to demonstarte loop control structure in ansible
+  hosts: all
+  tasks:
+  - name: demonstrate loop
+    debug:
+     msg: "the value is {{item}}"
+    loop: [ anindita, baba, anusha ]
+...    

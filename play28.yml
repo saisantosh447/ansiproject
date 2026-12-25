@@ -1,0 +1,13 @@
+---
+- name: collect system information of remote users
+  hosts: [ web, db, smb]
+  become: true
+  tasks:
+    - name: collect facts
+      ansible.builtin.setup:
+      register: collections
+    - name: display the ansible_facts of the remote users
+      ansible.builtin.debug:
+       msg:
+        - "{{collections}}"
+...

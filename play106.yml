@@ -1,0 +1,18 @@
+---
+- name: Demonstrate error handling in ansible using block...resuce..always
+  hosts: localhost
+  become: true
+  tasks:
+  - block:
+    - name: Task to install a package
+      ansible.builtin.dnf:
+        name: marriadb1
+        state: latest
+    rescue:
+      - name: print rescue message
+        ansible.builtin.debug:
+          msg: "I am in rescue"
+    always:
+      - name: print always block message
+        ansible.builtin.debug:
+          msg: "i am in always"

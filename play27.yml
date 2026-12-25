@@ -1,0 +1,11 @@
+---
+- name: print ansible_facts of the remote server
+  hosts: keerthi
+  become: true
+  gather_facts: true
+
+  tasks:
+    - name: display the message
+      ansible.builtin.debug:
+        msg:
+          - "{{ansible_facts}}"

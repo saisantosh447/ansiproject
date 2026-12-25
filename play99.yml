@@ -1,0 +1,24 @@
+---
+- name: demonstrate ansible tasks/install_package.yml
+  hosts: localhost
+  become: true
+  tasks:
+  - name: Task1
+    ansible.builtin.debug:
+     msg: "Task1 - Red Planet"
+    tags: mars
+  - name: Task2
+    ansible.builtin.debug:
+     msg: "Task2 - Venus Planet"
+    tags: mist
+  - name: Task3
+    ansible.builtin.debug:
+     msg: "Task3 - Jupiter Planet"
+    tags:
+     - mosaic
+  - name: Task4
+    ansible.builtin.debug:
+     msg: "Task4 - Jupiter Planet"
+    tags:
+     - blue 
+     - green

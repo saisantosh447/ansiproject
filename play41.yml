@@ -1,0 +1,20 @@
+---
+- name: check supported os
+  hosts: 
+   - 192.168.1.47
+   - yogesh
+  become: true
+  gather_facts: true
+
+  tasks:
+  - name: check if the host is having supported os
+    ansible.builtin.package:
+       name: httpd
+       state: latest
+    when: environ in [ 'production' ]
+  - name: check if the host is having supported os
+    ansible.builtin.package:
+       name: nano
+       state: latest
+    when: environ in ['testing' ]
+...

@@ -1,0 +1,19 @@
+---
+group: dba
+username: dbadm
+
+share_name: smbshare
+share_path: /smbshare
+
+mount_point: /smbreciever
+
+smbserver: 192.168.1.31
+smbclient: 192.168.1.35
+
+smbserver_pkg:
+  - samba
+  - samba-common-tools
+
+smbclient_pkg:
+  - samba-client
+  - cifs-utils

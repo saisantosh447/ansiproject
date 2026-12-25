@@ -1,0 +1,29 @@
+---
+- name: Create users and assign groups
+  hosts: localhost
+  become: true
+
+  vars_files:
+   - vars/myorg_users.yml
+   - vars/password.yml
+
+  tasks:
+   - name: Create developer and devops groups
+     ansible.builtin.group:
+      name: "{{ item }}"
+      state: present
+     loop:
+      - dev
+      - devops
+
+   - name: Create users with passwords
+     ansible.builtin.user:
+      name: "{{ item.name}}"
+      groups: "{{ 'dev' if item.job == 'developer' else 'devops' }}"
+      append: true
+      password: "{{passwd |password_hash('sha512')}}"
+      state: present
+      update_password: on_create
+     loop: "{{users}}"
+...
+       

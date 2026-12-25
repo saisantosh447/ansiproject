@@ -1,0 +1,20 @@
+---
+- name: Arithematic Operations
+  hosts: localhost
+  gather_facts: false
+
+  vars:
+    a: 10
+    b: 3
+  tasks:
+  - name: Perfrom calulations
+    ansible.builtin.debug:
+      msg: 
+       - "Addition: {{a + b}}"
+       - "Subraction: {{a - b}}"
+       - "Multiplication: {{a * b}}"
+       - "Divison: {{a/ b}}"
+       - "Floor Division: {{a // b}}"
+       - "Modulus: {{ a % b }}"
+       - "Power: {{ a ** b  }}"
+...

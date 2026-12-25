@@ -1,0 +1,19 @@
+---
+- name: creating user and groups and adding user to that groups
+  hosts: localhost
+  become: true
+  gather_facts: false
+  vars_files: vars/password.yml
+  vars:
+    name: ansibleuser
+    shell: /bin/bash
+
+  tasks:
+    - name: Task1
+      ansible.builtin.user:
+        name: "{{name}}"
+        shell: "{{shell}}"
+        state: present
+        password: "{{passwd}}"
+        update_password: on_create
+...

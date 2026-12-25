@@ -1,0 +1,11 @@
+---
+- name: Play to create multiple users with loop conrol
+  hosts: localhost
+  become: true
+  remote_user: ansible
+  vars_files: vars/myorg_users.yml
+  tasks:
+    - name: create user with loop structure
+      ansible.builtin.command:
+        cmd: userdel -r "{{item.name}}"
+      loop: "{{users}}"
