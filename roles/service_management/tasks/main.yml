@@ -1,19 +1,17 @@
 #SPDX-License-Identifier: MIT-0
 ---
 # tasks file for roles/service_management
-- name: start the service
-  ansible.builtin.systemd_service:
-   name: "{{service_name}}"
-   state: started
-   enabled: true
-   
-- name: stop the service 
-  ansible.builtin.systemd_service:
-   name: "{{service_name}}"
-   state: stopped
 
-- name: restart the service
+- name: Manage services
   ansible.builtin.systemd_service:
-   name: "{{service_name}}"
-   state: restarted
-...
+    name: "{{ service_name }}"
+    state: "{{ service_state }}"
+    enabled: "{{ service_enabled }}"
+
+- name: Configure firewalld
+  ansible.posix.firewalld:
+    service: "{{ firewall_service_name }}"
+    state: enabled
+    permanent: true
+    immediate: true
+  when: firewall_enabled

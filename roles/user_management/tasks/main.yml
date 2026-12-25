@@ -14,7 +14,7 @@
    groups: "{{item.groups}}"
    append: yes
    shell: "{{item.shell}}"
-   password: "{{item.passwd | password_hash('sha512')}}"
+   password: "{{item.passwd}}"
    update_password: on_create
   loop: "{{users}}"
    

@@ -1,4 +1,18 @@
 #SPDX-License-Identifier: MIT-0
 ---
 # vars file for roles/service_management
+
 service_name: httpd
+firewall_service_name: http
+service_state: started
+service_enabled: true
+firewall_enabled: true
+~
+~
+~
+~
+~
+~
+~
+~
+
