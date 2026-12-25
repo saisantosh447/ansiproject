@@ -2,12 +2,6 @@
 ---
 # tasks file for roles/lvm_management
 
-    - name: Create a physical volumes on "{{item.device}}" 
-      community.general.lvm_pv:
-        device: "{{item.device}}"
-        force: yes
-        state: present
-      loop: "{{variable}}"
     - name: Create a volume group #create volume group anivsg using the physical volumes "{{item.device}}"
       community.general.lvg:
         vg: "{{item.vg}}"
