@@ -2,7 +2,7 @@
 ---
 # tasks file for roles/lvm_management
 
-    - name: Create a physical volumes on {{item.device}} 
+    - name: Create a physical volumes on "{{item.device}}" 
       community.general.lvm_pv:
         device: "{{item.device}}"
         force: yes
@@ -25,7 +25,7 @@
     - name: Create a filesystem #create filesystem of type xfs on the logical volume /dev/ansivg/ansilv
       community.general.filesystem:
         fstype: "{{item.fstype}}"
-        dev: /dev/"{{item.vg}}"/"{{item.lv}}"
+        dev: "/dev/{{item.vg}}/{{item.lv}}"
       loop: "{{variable}}"
     - name: Create a mount if it does not exists. Do this before attempts to mount.
       ansible.builtin.file:
@@ -36,7 +36,7 @@
     - name: Mount the filesystem
       ansible.posix.mount:
         path: "{{item.mountpath}}"
-        src: /dev/"{{item.vg}}"/"{{item.lv}}"
+        src: "/dev/{{item.vg}}/{{item.lv}}"
         fstype: "{{item.fstype}}"
         opts: defaults
         state: mounted
