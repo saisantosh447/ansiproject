@@ -1,3 +1,11 @@
 #SPDX-License-Identifier: MIT-0
 ---
 # vars file for roles/software_management
+package_name:
+  - curl
+  - wget
+  - tree
+  - chrony
+  - rsync
+
+package_state: present
