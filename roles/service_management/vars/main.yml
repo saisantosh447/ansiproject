@@ -7,12 +7,3 @@ firewall_service_name: http
 service_state: started
 service_enabled: true
 firewall_enabled: true
-~
-~
-~
-~
-~
-~
-~
-~
-
