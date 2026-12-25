@@ -1,6 +1,6 @@
 ---
 - name: Play to demonstarte loop control structure in ansible
-  hosts: localhost
+  hosts: all
   tasks:
   - name: demonstrate loop
     debug:
