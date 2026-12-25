@@ -1,0 +1,6 @@
+---
+- name: User Management
+  hosts: yogesh
+  become: true
+  roles:
+    - user_management

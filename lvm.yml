@@ -1,0 +1,6 @@
+---
+- name: LVM Creation
+  hosts: yogesh
+  become: true
+  roles:
+    - lvm_management

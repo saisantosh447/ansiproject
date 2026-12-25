@@ -1,0 +1,6 @@
+---
+- name: Software Installation
+  hosts: yogesh
+  become: true
+  roles:
+    - software_management
