@@ -1,0 +1,21 @@
+---
+- name: Linux Server Patching
+  hosts: yogesh
+  become: true
+
+  tasks:
+    - name: Update all packages
+      ansible.builtin.package:
+        name: "*"
+        state: latest
+
+    - name: Check system uptime
+      ansible.builtin.command:
+       cmd:  uptime
+      register: uptime_result
+      changed_when: false
+
+    - name: Display uptime
+      ansible.builtin.debug:
+        msg: "{{ uptime_result.stdout }}"
+
