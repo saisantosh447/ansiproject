@@ -5,7 +5,4 @@
   
 
   roles:
-   - user_management
    - service_management
-   - software_management 
-   - lvm_management
