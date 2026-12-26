@@ -1,6 +1,6 @@
 ---
 - name: Play to reboot servers
-  hosts: 192.168.1.32
+  hosts: yogesh
   become: true
   remote_user: ansible
   tasks:
