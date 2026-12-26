@@ -1,6 +1,6 @@
 ---
 - name: service management
-  hosts: all
+  hosts: yogesh
   become: true
   
 
