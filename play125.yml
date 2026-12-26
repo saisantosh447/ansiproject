@@ -1,0 +1,10 @@
+---
+- name: Shutdown Linux servers
+  hosts: yogesh
+  become: true
+  gather_facts: false
+
+  tasks:
+    - name: Shutdown the system
+      ansible.builtin.command:
+        cmd: shutdown -h now
